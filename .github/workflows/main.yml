@@ -1,6 +1,8 @@
 # On every push this script is executed
 on: push
 name: Build and deploy GH Pages
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,5 +15,5 @@ jobs:
         env:
           # Target branch
           PAGES_BRANCH: gh-pages
-          # Provide personal access token
-          GITHUB_TOKEN: ${{ secrets.TOKEN }}
+          # Built-in Actions token (needs contents: write above)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
