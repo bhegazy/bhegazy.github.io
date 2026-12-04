@@ -1,53 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='6' fill='%23a51931'/%3E%3Crect y='1' width='9' height='4' fill='%23f4f5f8'/%3E%3Crect y='2' width='9' height='2' fill='%232d2a4a'/%3E%3C/svg%3E">
 <title>Bill's Thailand Picks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly local's travel notes, quick to scan on a phone
-   IDEA: a pocket guide with tabbed sections you flip by tapping
-   PICTURE: the filterable list itself, under a navy header that ends in the flag's stripes
-   COLOUR and TYPE: Thai flag, navy blue #2D2A4A, white, red #A51931 accent; Kanit titles, Sarabun body (Thai-made faces)
-   LAYOUT: header band, sticky filter bar, card grid, one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13121f);--ink:light-dark(#1a1930,#eeedf5);--mute:light-dark(#5b5a70,#a9a8bd);--sea:light-dark(#2d2a4a,#24213f);--sand:light-dark(#f4f4f8,#13121f);--line:light-dark(#dddce6,#2c2a44);--gold:#a51931;--card:light-dark(#ffffff,#1b1a2c)}
+/* VOICE: calm, friendly local guide, easy to read for a long scroll on a phone
+   IDEA: Thai flag colours, softened: navy and red stay as identity, tints carry the everyday UI
+   PICTURE: the filterable list, under a navy header with flag stripes and a red Bangkok clock as the one bold moment
+   COLOUR and TYPE: mist #F1F2F7, white cards, ink #262541, navy #2D2A4A, flag red #A51931 only in stripes, clock and soft tints; Kanit + Sarabun
+   LAYOUT: header, sticky filters, card grid; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#181726);--sand:light-dark(#f1f2f7,#12111c);--card:light-dark(#ffffff,#1e1d2d);--ink:light-dark(#262541,#e6e5f0);--mute:light-dark(#66657e,#a4a3b8);--line:light-dark(#e3e3ec,#2d2b41);--sea:light-dark(#2d2a4a,#222039);--sel:light-dark(#2d2a4a,#4a4680);--gold:#a51931;--redbg:light-dark(#fbeaee,#3b1f29);--redink:light-dark(#9b1b32,#f0a9b5);--link:light-dark(#2d2a4a,#b9b6e8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--sand);color:var(--ink);font:16.5px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Kanit,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid light-dark(#a51931,#f0a9b5);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
 .top{background:var(--sea);color:#fff;position:relative;overflow:hidden;padding:28px max(5vw,16px) 0}
-.top .in{max-width:1240px;margin:0 auto;position:relative;z-index:1;padding-bottom:84px}
+.top .in{max-width:1240px;margin:0 auto;position:relative;z-index:1;padding-bottom:30px}
 .top .bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .clocks{display:flex;flex-wrap:wrap;gap:8px}
 .clk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 12px;line-height:1.2;min-width:92px}
-@media(max-width:600px){.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.clk{min-width:0;padding:6px 8px}.clk b{font-size:18px}.tgl{width:100%}}
+@media(max-width:600px){.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.clk{min-width:0;padding:6px 8px}.clk b{font-size:18px}.tgl{min-height:40px;padding:0 14px;font-size:15px}}
 .clk span{display:block;font-size:13px;color:#dcdbea}
 .clk b{font-family:Kanit,system-ui,sans-serif;font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .clk.th{background:#a51931;border-color:#a51931}
 .tgl{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-weight:600}
 .top h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
 .top p{margin:8px 0 0;max-width:52ch;color:#dcdbea}
-.top svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px}
+.flag{display:inline-block;width:32px;height:21px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35);vertical-align:.08em;margin-right:12px;overflow:hidden}
+@media(max-width:600px){.flag{width:28px;height:19px;margin-right:10px}}
 </style>
-<header class="top"><div class="in"><div class="bar2"><div class="clocks" aria-label="Local times"><div class="clk th"><span>Bangkok</span><b id="t-bkk">--:--</b></div><div class="clk"><span>Dubai</span><b id="t-dxb">--:--</b></div><div class="clk"><span>Cairo</span><b id="t-cai">--:--</b></div><div class="clk"><span>London</span><b id="t-lon">--:--</b></div><div class="clk"><span>New York</span><b id="t-nyc">--:--</b></div><div class="clk"><span>Sydney</span><b id="t-syd">--:--</b></div></div><button type="button" class="tgl" id="tgl" aria-label="Switch light or dark theme">Dark mode</button></div><h1>Bill's Thailand picks</h1><p>Places, activities and tips from a local, with lots for families with kids. Tap a place or a type to filter.</p></div>
-<svg viewBox="0 0 6 6" preserveAspectRatio="none" aria-hidden="true"><rect width="6" height="1" fill="#a51931"/><rect y="1" width="6" height="1" fill="#f4f5f8"/><rect y="2" width="6" height="2" fill="#2d2a4a"/><rect y="4" width="6" height="1" fill="#f4f5f8"/><rect y="5" width="6" height="1" fill="#a51931"/></svg></header>
+<header class="top"><div class="in"><div class="bar2"><div class="clocks" aria-label="Local times"><div class="clk th"><span>Bangkok</span><b id="t-bkk">--:--</b></div><div class="clk"><span>Dubai</span><b id="t-dxb">--:--</b></div><div class="clk"><span>Cairo</span><b id="t-cai">--:--</b></div><div class="clk"><span>London</span><b id="t-lon">--:--</b></div><div class="clk"><span>New York</span><b id="t-nyc">--:--</b></div><div class="clk"><span>Sydney</span><b id="t-syd">--:--</b></div></div><button type="button" class="tgl" id="tgl" aria-label="Switch light or dark theme">Dark mode</button></div><h1><svg class="flag" viewBox="0 0 9 6" role="img" aria-label="Thai flag"><rect width="9" height="6" fill="#a51931"/><rect y="1" width="9" height="4" fill="#f4f5f8"/><rect y="2" width="9" height="2" fill="#2d2a4a"/></svg>Bill's Thailand picks</h1><p>Places, activities and tips from a local, with lots for families with kids. Tap a place or a type to filter.</p></div></header>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
 .bar .in{max-width:1240px;margin:0 auto;display:grid;gap:8px}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.row::-webkit-scrollbar{display:none}
 .lab{flex:none;align-self:center;font-size:13px;color:var(--mute);width:62px}
 .chip{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap;font-size:15px}
-.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
-.chip.must[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.chip{transition:background .15s,border-color .15s}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.chip.must[aria-pressed=true]{background:var(--redbg);border-color:var(--redink);color:var(--redink);font-weight:600}
 .srch{display:flex;gap:8px}
 .srch input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
-.srch button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--sea);cursor:pointer;font-weight:600}
-@media (prefers-color-scheme:dark){.srch button{color:#b9b6e8}}
-:root[data-theme=dark] .srch button{color:#b9b6e8}:root[data-theme=light] .srch button{color:#2d2a4a}
+.srch button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--link);cursor:pointer;font-weight:600}
 </style>
 <nav class="bar" aria-label="Filters"><div class="in">
 <div class="srch"><input id="q" type="search" placeholder="Search, e.g. waterfall, halal, zoo" aria-label="Search"><button id="clr" type="button">Clear all</button></div>
@@ -59,12 +59,15 @@ button,input{font:inherit;color:inherit}
 main{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 48px}
 .cnt{color:var(--mute);font-size:15px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card.top-pick{border-color:light-dark(#efc9d1,#4a2633)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.tag{padding:2px 10px;border-radius:999px;background:var(--sand);color:var(--mute)}
-.r-Must{background:var(--gold);color:#fff;font-weight:600}
-.r-Skip{background:#6b6a7e;color:#fff}
-.card h3{font-size:20px}
+.meta{align-items:center;color:var(--mute)}
+.tag{padding:2px 10px;border-radius:999px;font-weight:600;background:light-dark(#ececf3,#2a293b);color:var(--ink)}
+.where{font-size:14px}
+.r-Must{background:var(--redbg);color:var(--redink)}
+.r-Skip{background:light-dark(#ececf3,#2a293b);color:var(--mute);text-decoration:line-through}
+.card h3{font-size:19px;font-weight:500;letter-spacing:.005em}
 .card p{margin:0}
 .tip{font-size:15px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
 .tip b{color:var(--ink);font-weight:600}
@@ -97,9 +100,9 @@ function render(){
   const q=st.q.trim().toLowerCase();
   const out=D.filter(r=>(!st.p.size||[...st.p].some(p=>inPlace(r,p)))&&(!st.t.size||st.t.has(r[0]))&&(!st.r.size||st.r.has(r[5]))&&(!q||r.join(' ').toLowerCase().includes(q)));
   const ord={'Must do':0,'Worth it':1,'Optional':2,'Skip':3};
-  out.sort((a,b)=>(ord[a[5]]??9)-(ord[b[5]]??9)||a[1].localeCompare(b[1]));
+  out.sort((a,b)=>(ord[a[5]]??9)-(ord[b[5]]??9)||(a[1]==='All')-(b[1]==='All')||a[1].localeCompare(b[1]));
   $('cnt').textContent=out.length+' of '+D.length+' recommendations';
-  $('list').innerHTML=out.length?out.map(r=>`<article class="card"><div class="meta"><span class="tag r-${esc((r[5]||'').split(' ')[0])}">${esc(r[5])}</span><span class="tag">${esc(r[1]==='All'?'Anywhere':r[1])}</span><span class="tag">${esc(r[0])}</span><span class="tag">${esc(r[4])}</span></div><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p>${r[6]?`<p class="tip"><b>Tip:</b> ${esc(r[6])}</p>`:''}</article>`).join(''):'<p class="empty">Nothing matches. Try fewer filters.</p>';
+  $('list').innerHTML=out.length?out.map(r=>`<article class="card${r[5]==='Must do'?' top-pick':''}"><div class="meta"><span class="tag r-${esc((r[5]||'').split(' ')[0])}">${esc(r[5])}</span><span class="where">${esc(r[1]==='All'?'Anywhere':r[1])}, ${esc((r[0]||'').toLowerCase())}, ${esc(r[4])}</span></div><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p>${r[6]?`<p class="tip"><b>Tip:</b> ${esc(r[6])}</p>`:''}</article>`).join(''):'<p class="empty">Nothing matches. Try fewer filters.</p>';
   try{localStorage.setItem('bth',JSON.stringify({p:[...st.p],t:[...st.t],r:[...st.r],q:st.q}))}catch(e){}
 }
 document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=st[b.dataset.k];if(b.dataset.v==='All')s.clear();else s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);render()});
