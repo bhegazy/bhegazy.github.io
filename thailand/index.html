@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='6' fill='%23a51931'/%3E%3Crect y='1' width='9' height='4' fill='%23f4f5f8'/%3E%3Crect y='2' width='9' height='2' fill='%232d2a4a'/%3E%3C/svg%3E">
+<title>Bill's Thailand Picks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly local guide, easy to read for a long scroll on a phone
+   IDEA: Thai flag colours, softened: navy and red stay as identity, tints carry the everyday UI
+   PICTURE: the filterable list, under a navy header with flag stripes and a red Bangkok clock as the one bold moment
+   COLOUR and TYPE: mist #F1F2F7, white cards, ink #262541, navy #2D2A4A, flag red #A51931 only in stripes, clock and soft tints; Kanit + Sarabun
+   LAYOUT: header, sticky filters, card grid; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#181726);--sand:light-dark(#f1f2f7,#12111c);--card:light-dark(#ffffff,#1e1d2d);--ink:light-dark(#262541,#e6e5f0);--mute:light-dark(#66657e,#a4a3b8);--line:light-dark(#e3e3ec,#2d2b41);--sea:light-dark(#2d2a4a,#222039);--sel:light-dark(#2d2a4a,#4a4680);--gold:#a51931;--redbg:light-dark(#fbeaee,#3b1f29);--redink:light-dark(#9b1b32,#f0a9b5);--link:light-dark(#2d2a4a,#b9b6e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:16.5px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid light-dark(#a51931,#f0a9b5);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sea);color:#fff;position:relative;overflow:hidden;padding:28px max(5vw,16px) 0}
+.top .in{max-width:1240px;margin:0 auto;position:relative;z-index:1;padding-bottom:30px}
+.top .bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.clocks{display:flex;flex-wrap:wrap;gap:8px}
+.clk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 12px;line-height:1.2;min-width:92px}
+@media(max-width:600px){.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.clk{min-width:0;padding:6px 8px}.clk b{font-size:18px}.tgl{min-height:40px;padding:0 14px;font-size:15px}}
+.clk span{display:block;font-size:13px;color:#dcdbea}
+.clk b{font-family:Kanit,system-ui,sans-serif;font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clk.th{background:#a51931;border-color:#a51931}
+.tgl{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.top h1{font-size:clamp(30px,6vw,46px);text-wrap:balance}
+.top p{margin:8px 0 0;max-width:52ch;color:#dcdbea}
+.flag{display:inline-block;width:32px;height:21px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35);vertical-align:.08em;margin-right:12px;overflow:hidden}
+@media(max-width:600px){.flag{width:28px;height:19px;margin-right:10px}}
+</style>
+<header class="top"><div class="in"><div class="bar2"><div class="clocks" aria-label="Local times"><div class="clk th"><span>Bangkok</span><b id="t-bkk">--:--</b></div><div class="clk"><span>Dubai</span><b id="t-dxb">--:--</b></div><div class="clk"><span>Cairo</span><b id="t-cai">--:--</b></div><div class="clk"><span>London</span><b id="t-lon">--:--</b></div><div class="clk"><span>New York</span><b id="t-nyc">--:--</b></div><div class="clk"><span>Sydney</span><b id="t-syd">--:--</b></div></div><button type="button" class="tgl" id="tgl" aria-label="Switch light or dark theme">Dark mode</button></div><h1><svg class="flag" viewBox="0 0 9 6" role="img" aria-label="Thai flag"><rect width="9" height="6" fill="#a51931"/><rect y="1" width="9" height="4" fill="#f4f5f8"/><rect y="2" width="9" height="2" fill="#2d2a4a"/></svg>Bill's Thailand picks</h1><p>Places, activities and tips from a local, with lots for families with kids. Tap a place or a type to filter.</p></div></header>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.bar .in{max-width:1240px;margin:0 auto;display:grid;gap:8px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.row::-webkit-scrollbar{display:none}
+.lab{flex:none;align-self:center;font-size:13px;color:var(--mute);width:62px}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap;font-size:15px}
+.chip{transition:background .15s,border-color .15s}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.chip.must[aria-pressed=true]{background:var(--redbg);border-color:var(--redink);color:var(--redink);font-weight:600}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.srch button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--link);cursor:pointer;font-weight:600}
+</style>
+<nav class="bar" aria-label="Filters"><div class="in">
+<div class="srch"><input id="q" type="search" placeholder="Search, e.g. waterfall, halal, zoo" aria-label="Search"><button id="clr" type="button">Clear all</button></div>
+<div class="row" id="rg"><span class="lab">Place</span></div>
+<div class="row" id="ct"><span class="lab">Type</span></div>
+<div class="row" id="rt"><span class="lab">Rating</span></div>
+</div></nav>
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 48px}
+.cnt{color:var(--mute);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card.top-pick{border-color:light-dark(#efc9d1,#4a2633)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.meta{align-items:center;color:var(--mute)}
+.tag{padding:2px 10px;border-radius:999px;font-weight:600;background:light-dark(#ececf3,#2a293b);color:var(--ink)}
+.where{font-size:14px}
+.r-Must{background:var(--redbg);color:var(--redink)}
+.r-Skip{background:light-dark(#ececf3,#2a293b);color:var(--mute);text-decoration:line-through}
+.card h3{font-size:19px;font-weight:500;letter-spacing:.005em}
+.card p{margin:0}
+.tip{font-size:15px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.tip b{color:var(--ink);font-weight:600}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:14px;color:var(--mute)}
+</style>
+<main><p class="cnt" id="cnt" aria-live="polite"></p><div class="grid" id="list"></div></main>
+<footer>Personal recommendations, not sponsored. Check opening times and prices before you go.</footer>
+<script>
+{
+let D=[["Activity", "Bangkok", "Chao Phraya river boat", "Easy way to see the city and reach the temples", "All year", "Worth it", "Orange flag boat is the cheap tourist line"], ["Activity", "Kanchanaburi", "Bamboo rafting on the River Kwai", "Slow relaxing float down the river", "All year", "Worth it", ""], ["Activity", "Kanchanaburi", "Bridge over the River Kwai", "Famous WW2 bridge you can walk across", "All year", "Worth it", ""], ["Activity", "Kanchanaburi", "Death Railway train ride", "Scenic historic train along the River Kwai, over wooden bridges", "All year", "Worth it", "Visit the Thailand-Burma Railway Centre first for the history"], ["Activity", "Phuket", "Phuket Old Town", "Colourful old streets and local food", "All year", "Worth it", "Sunday night walking street"], ["Food", "Bangkok", "Chinatown (Yaowarat) at night", "Street food street, best after dark", "All year", "Must do", "Go hungry, share many small dishes"], ["Food", "Chiang Mai", "Sunday walking street", "Huge night market in the Old City", "All year", "Worth it", "Sunday evening only"], ["Islands", "Krabi", "4 Islands tour", "Poda, Chicken and Tup islands, beaches and snorkeling", "Nov–Apr", "Must do", "Easy half day from Ao Nang, good first trip with kids"], ["Islands", "Krabi", "Hong Islands", "Lagoon and calm clear water, less crowded than Phi Phi", "Nov–Apr", "Must do", "Go with an early boat"], ["Islands", "Krabi / Phuket", "Koh Yao Noi", "Quiet local island between Phuket and Krabi", "Nov–Apr", "Optional", "Stay 1 to 2 nights if you want calm"], ["Islands", "Krabi / Phuket", "Phang Nga Bay / James Bond Island", "Sea canoeing through caves and lagoons", "Nov–Apr", "Must do", "Day trip from Phuket or Krabi"], ["Islands", "Krabi / Phuket", "Phi Phi islands", "Maya Bay and snorkeling", "Nov–Apr", "Worth it", "Gets very crowded, take the earliest boat"], ["Islands", "Pattaya", "Koh Larn (Coral Island)", "Closest island to Pattaya, beaches and water sports", "Nov–Apr", "Worth it", "Ferry around 45 min, speedboat faster. Go on a weekday"], ["Islands", "Phuket", "Similan Islands", "Best snorkeling in Thailand", "Oct–May", "Worth it", "Long speedboat ride, park closed mid May to mid Oct"], ["Kids activity", "Bangkok", "Dream World", "Theme park with rides and a snow zone", "All year", "Optional", "North of the city, plan a full day"], ["Kids activity", "Bangkok", "KidZania", "Kids role-play city where they try real jobs", "All year", "Worth it", "Inside Siam Paragon, best for under 14s"], ["Kids activity", "Bangkok", "Safari World", "Drive-through safari and animal shows", "All year", "Optional", "Takes most of a day, outside the city"], ["Kids activity", "Bangkok", "Sea Life aquarium", "Big aquarium inside Siam Paragon", "All year", "Optional", "Good for a hot or rainy afternoon"], ["Kids activity", "Chiang Mai", "Ziplining in the jungle", "Treetop zipline courses outside the city", "Nov–Feb", "Worth it", "Check age and weight limits for kids"], ["Kids activity", "Kanchanaburi", "Tree Top Adventure Park", "Ziplines and rope courses in the trees", "All year", "Optional", "Check age and height limits"], ["Kids activity", "Khao Yai", "Chokchai Farm", "Dairy farm tour with animals and fresh ice cream", "All year", "Worth it", ""], ["Kids activity", "Khao Yai", "Primo Piazza", "Italian style village where kids feed alpacas and sheep", "All year", "Worth it", "Animal food included with entry"], ["Kids activity", "Khao Yai", "Scenical World", "Water park, rides and kids zone in one", "All year", "Optional", "Quiet on weekdays"], ["Kids activity", "Pattaya", "Columbia Pictures Aquaverse", "Movie themed water and theme park, the old Cartoon Network Amazone", "All year", "Must do", "Plan 4 to 6 hours, buy tickets online"], ["Kids activity", "Pattaya", "Frost Magical Ice of Siam", "Ice dome at -10°C with ice sculptures and ice slides", "All year", "Worth it", "Coats are given, bring socks and gloves. Outside the city, go by car"], ["Kids activity", "Pattaya", "Khao Kheow Open Zoo", "Big open zoo with feeding, animal shows and Night Safari. Home of Moo Deng the baby hippo", "All year", "Must do", "In Si Racha, about 45 min before Pattaya. Stop on the way from Bangkok. Rent a golf cart inside"], ["Kids activity", "Pattaya", "Mini Siam", "Miniature models of famous Thai and world landmarks", "All year", "Optional", "Go late afternoon when it's cooler"], ["Kids activity", "Pattaya", "Ramayana water park", "One of the biggest water parks in Thailand", "All year", "Optional", "Pick this or Aquaverse, not both"], ["Kids activity", "Phuket", "Water parks and aquarium", "More family activities than Krabi", "All year", "Optional", ""], ["Nature", "Chiang Mai", "Doi Inthanon national park", "Highest mountain in Thailand, waterfalls and pagodas", "Nov–Feb", "Must do", "Very cold at the top in January, bring jackets"], ["Nature", "Chiang Mai", "Ethical elephant sanctuary", "Feeding and bathing elephants, no riding", "Nov–Feb", "Must do", "Book early, good ones fill up"], ["Nature", "Kanchanaburi", "Erawan waterfall", "7 tier waterfall with emerald pools, kids can swim with the fish", "All year", "Must do", "Go early, bring swimwear and water shoes"], ["Nature", "Khao Yai", "Khao Yai National Park", "UNESCO jungle park with waterfalls, viewpoints and wild elephants on the road", "Nov–Feb", "Must do", "Take a guided jeep tour to spot wildlife. Cool in January"], ["Nature", "Krabi", "Mangrove kayaking", "Kayak through mangroves and caves", "Nov–Apr", "Worth it", "Kids can share a kayak with a parent"], ["Nature", "Krabi", "Railay beach", "Beach surrounded by limestone cliffs, only reachable by boat", "Nov–Apr", "Must do", "Short longtail boat from Ao Nang"], ["Nature", "Pattaya", "Nong Nooch Tropical Garden", "Massive gardens with cultural and elephant shows", "All year", "Worth it", "Half day, on the way to Sattahip"], ["Practical", "All", "Apps to install", "Grab, Google Maps, Klook (tours), Trip.com", "All year", "Must do", ""], ["Practical", "All", "Cash", "Street food and small shops are often cash only or use barcode scan", "All year", "Worth it", "ATMs everywhere"], ["Practical", "All", "SIM card", "AIS tourist SIM at the airport, or an eSIM before you fly", "All year", "Must do", "Bring passport to buy a SIM. AIS has best coverage on islands"], ["Practical", "All", "Temple dress code", "Shoulders and knees covered, kids too", "All year", "Must do", ""], ["Stay area", "Bangkok", "Riverside or Sukhumvit near BTS", "Riverside for temples, Sukhumvit for easy transport and food", "All year", "Worth it", "Stay near a BTS station"], ["Stay area", "Chiang Mai", "Old City or Nimman", "Old City for temples, Nimman for cafes and food", "All year", "Worth it", ""], ["Stay area", "Kanchanaburi", "River Kwai raft house", "Sleep on a floating house on the river, kids love it", "All year", "Must do", "Sai Yok area raft houses. Stay at least 1 night, 2 to 3 hours from Bangkok"], ["Stay area", "Khao Yai", "Pak Chong / Thanarat road", "Lots of family resorts close to the park and attractions", "Nov–Feb", "Worth it", "Stay 2 nights, it's 2.5 to 3 hours from Bangkok"], ["Stay area", "Krabi", "Ao Nang or Railay", "Ao Nang is easy with lots of halal food, Railay is quieter beach", "Nov–Apr", "Worth it", "Big Muslim community in Krabi"], ["Stay area", "Pattaya", "Jomtien or Na Jomtien", "Calmer and more family friendly than central Pattaya", "All year", "Worth it", "Avoid Walking Street area with kids"], ["Stay area", "Phuket", "Kata, Karon or Kamala", "Family friendly beaches", "Nov–Apr", "Worth it", "Avoid Patong with kids, it's a nightlife area"], ["Stay area", "Phuket", "Santhiya Koh Yao Yai Resort & Spa", "Family friendly resorts, 1 to 1.5 hours away from Phuket", "Nov–Apr", "Worth it", "Abit Expensive sometimes but worth it"], ["Temples", "Bangkok", "Grand Palace + Wat Pho", "Main royal temple and the giant reclining Buddha, walking distance apart", "All year", "Must do", "Go early morning before the heat and crowds. Shoulders and knees covered"], ["Temples", "Bangkok", "Wat Arun", "Riverside temple, best view from across the river at sunset", "All year", "Worth it", "Short cross-river ferry from Wat Pho"], ["Temples", "Chiang Mai", "Doi Suthep", "Mountain temple with city view", "All year", "Worth it", "Combine with a half day around the mountain"], ["Temples", "Chiang Rai", "Blue Temple", "Bright blue temple, close to the White Temple", "All year", "Worth it", "Do both on the same day trip"], ["Temples", "Chiang Rai", "White Temple (Wat Rong Khun)", "Unique all white temple, very different from others", "All year", "Must do", "Day trip from Chiang Mai, around 3 hours each way"], ["Temples", "Krabi", "Tiger Cave temple", "Temple with 1,200+ steps to a mountain top view", "All year", "Optional", "Hard climb, go early. Not for small kids"], ["Temples", "Pattaya", "Sanctuary of Truth", "Huge temple carved fully from wood by the sea", "All year", "Must do", "Shoulders and knees covered"], ["Temples", "Phuket", "Big Buddha", "Giant hilltop Buddha with island views", "All year", "Worth it", ""], ["Transport", "All", "Grab app", "Taxi app, no Uber in Thailand", "All year", "Must do", "Cheap and safe in all cities"], ["Transport", "All", "Private car with driver", "For day trips and moving between towns", "All year", "Must do", "Better than renting a car. Hotel can arrange, or book online"], ["Transport", "All", "Renting a car", "Not worth it", "All year", "Skip", "Driver is cheap and you skip parking, roads and insurance worries"], ["Transport", "Bangkok / Pattaya", "Bangkok to Pattaya", "About 2 hours by car", "All year", "Worth it", "Private driver is easiest, stop at the zoo on the way"], ["Transport", "Chiang Mai / Krabi", "Chiang Mai to Krabi flight", "Direct flight around 2 hours", "All year", "Worth it", "Only 1 to 2 flights a day, book early"], ["Transport", "Krabi / Phuket", "Krabi to Phuket", "Ferry around 1.5 to 2 hours, or car around 2.5 hours", "All year", "Worth it", "Ferry is nicer, car is easier with bags"], ["Shopping", "Bangkok", "ICONSIAM", "Huge riverside mall with SookSiam, an indoor floating market food hall", "All year", "Must do", "Go by boat from Saphan Taksin pier. Stay for the river view at night"], ["Shopping", "Bangkok", "Siam Paragon", "Big mall with Sea Life aquarium, KidZania and a great food hall", "All year", "Worth it", "BTS Siam. Combine with the aquarium on a hot afternoon"], ["Shopping", "Bangkok", "CentralWorld", "One of the biggest malls in Bangkok, everything in one place", "All year", "Worth it", "Walk from Siam Paragon by the skywalk"], ["Shopping", "Bangkok", "Terminal 21 Asok", "Each floor themed like a different city, kids love it", "All year", "Worth it", "Pier 21 food court on the top floors is cheap and good"], ["Shopping", "Bangkok", "MBK Center", "Budget mall for phones, gadgets, clothes and souvenirs", "All year", "Worth it", "Bargaining is normal in the small shops"], ["Shopping", "Bangkok", "Platinum Fashion Mall", "Wholesale clothes at very low prices", "All year", "Optional", "Prices are cheaper if you buy 3 or more"], ["Shopping", "Bangkok", "Chatuchak Weekend Market", "Massive outdoor market with thousands of stalls, food, clothes and crafts", "All year", "Must do", "Weekends only. Go early morning before the heat, keep the kids close"], ["Shopping", "Bangkok", "Asiatique The Riverfront", "Open air night market by the river with a big Ferris wheel", "All year", "Worth it", "Evenings only. Free shuttle boat from Saphan Taksin pier"], ["Shopping", "Bangkok", "EmQuartier and Emporium", "Upscale malls with nice restaurants and a kids area", "All year", "Optional", "BTS Phrom Phong, good if you stay in Sukhumvit"], ["Shopping", "Pattaya", "Terminal 21 Pattaya", "Themed mall with a big food court, easy family stop", "All year", "Optional", "Good for a rainy or very hot afternoon"], ["Shopping", "Pattaya", "Central Pattaya", "Beachfront mall on Beach Road", "All year", "Optional", ""], ["Shopping", "Phuket", "Central Phuket", "Biggest mall in Phuket with an aquarium inside", "All year", "Optional", "Good break from the beach on a rainy day"], ["Shopping", "Chiang Mai", "Night Bazaar", "Nightly market for handicrafts and souvenirs", "All year", "Worth it", "Bargain politely, start around half the price"], ["Practical", "All", "Tourist VAT refund", "Tourists can claim VAT back on shopping at stores showing the VAT Refund sign", "All year", "Worth it", "Ask the shop for the form and keep receipts. Claim at the airport before check-in"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pref=['Bangkok','Pattaya','Khao Yai','Kanchanaburi','Chiang Mai','Chiang Rai','Krabi','Phuket'];
+let places=[],types=[];
+function lists(){const all=new Set();D.forEach(r=>r[1].split('/').map(s=>s.trim()).forEach(p=>{if(p&&p!=='All')all.add(p)}));places=[...pref.filter(p=>all.has(p)),...[...all].filter(p=>!pref.includes(p)).sort(),'General tips'];types=[...new Set(D.map(r=>r[0]).filter(Boolean))].sort()}
+lists();
+const rates=['Must do','Worth it','Optional','Skip'];
+const st={p:new Set(),t:new Set(),r:new Set(),q:''};
+try{const s=JSON.parse(localStorage.getItem('bth')||'null');if(s){st.p=new Set(s.p);st.t=new Set(s.t);st.r=new Set(s.r);st.q=s.q||''}}catch(e){}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const h=location.hash.slice(1);const hp=places.find(p=>slug(p)===h);if(hp){st.p=new Set([hp])}
+function chips(el,list,key){el.insertAdjacentHTML('beforeend',['All',...list].map(v=>`<button type="button" class="chip${v==='Must do'?' must':''}" data-k="${key}" data-v="${esc(v)}">${esc(v)}</button>`).join(''))}
+const $=id=>document.getElementById(id);
+function buildChips(){document.querySelectorAll('.chip').forEach(b=>b.remove());chips($('rg'),places,'p');chips($('ct'),types,'t');chips($('rt'),rates,'r')}
+buildChips();
+$('q').value=st.q;
+const inPlace=(r,p)=>p==='General tips'?r[1]==='All':r[1].split('/').map(s=>s.trim()).includes(p);
+function render(){
+  document.querySelectorAll('.chip').forEach(b=>{const s=st[b.dataset.k];b.setAttribute('aria-pressed',b.dataset.v==='All'?s.size===0:s.has(b.dataset.v))});
+  const q=st.q.trim().toLowerCase();
+  const out=D.filter(r=>(!st.p.size||[...st.p].some(p=>inPlace(r,p)))&&(!st.t.size||st.t.has(r[0]))&&(!st.r.size||st.r.has(r[5]))&&(!q||r.join(' ').toLowerCase().includes(q)));
+  const ord={'Must do':0,'Worth it':1,'Optional':2,'Skip':3};
+  out.sort((a,b)=>(ord[a[5]]??9)-(ord[b[5]]??9)||(a[1]==='All')-(b[1]==='All')||a[1].localeCompare(b[1]));
+  $('cnt').textContent=out.length+' of '+D.length+' recommendations';
+  $('list').innerHTML=out.length?out.map(r=>`<article class="card${r[5]==='Must do'?' top-pick':''}"><div class="meta"><span class="tag r-${esc((r[5]||'').split(' ')[0])}">${esc(r[5])}</span><span class="where">${esc(r[1]==='All'?'Anywhere':r[1])}, ${esc((r[0]||'').toLowerCase())}, ${esc(r[4])}</span></div><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p>${r[6]?`<p class="tip"><b>Tip:</b> ${esc(r[6])}</p>`:''}</article>`).join(''):'<p class="empty">Nothing matches. Try fewer filters.</p>';
+  try{localStorage.setItem('bth',JSON.stringify({p:[...st.p],t:[...st.t],r:[...st.r],q:st.q}))}catch(e){}
+}
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=st[b.dataset.k];if(b.dataset.v==='All')s.clear();else s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);render()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('clr').addEventListener('click',()=>{st.p.clear();st.t.clear();st.r.clear();st.q='';$('q').value='';render()});
+addEventListener('hashchange',()=>{const p=places.find(x=>slug(x)===location.hash.slice(1));if(p){st.p=new Set([p]);render()}});
+
+// Theme switch, remembered in this browser
+const root=document.documentElement;
+const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sysDark();
+const setT=()=>{$('tgl').textContent=isDark()?'Light mode':'Dark mode'};
+try{const t=localStorage.getItem('bth-theme');if(t)root.dataset.theme=t}catch(e){}
+setT();
+$('tgl').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('bth-theme',root.dataset.theme)}catch(e){}setT()});
+// Clocks
+const zones=[['t-bkk','Asia/Bangkok'],['t-dxb','Asia/Dubai'],['t-cai','Africa/Cairo'],['t-lon','Europe/London'],['t-nyc','America/New_York'],['t-syd','Australia/Sydney']];
+const fmts=zones.map(([id,tz])=>[id,new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})]);
+const tick=()=>{const n=new Date();fmts.forEach(([id,f])=>{$(id).textContent=f.format(n)})};
+tick();setInterval(tick,15000);
+render();
+// Live data: read the latest rows from the Google Sheet. If that fails, the built-in copy above stays.
+const SHEET='https://docs.google.com/spreadsheets/d/1c9GmfFk_6rni02wG8iSm65SR2eloyD-PmcAtwHaYrgI/gviz/tq?tqx=out:csv&gid=100';
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+fetch(SHEET).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const rows=parseCSV(t);const head=rows.shift().map(s=>s.trim().toLowerCase());const ix=['category','region','recommendation','details','best season',"bill's rating",'tip'].map(n=>head.indexOf(n));if(ix.slice(0,3).some(i=>i<0))return;const nd=rows.map(r=>ix.map(i=>i<0?'':(r[i]||'').trim())).filter(r=>r[2]);if(nd.length){D=nd;lists();buildChips();render()}}).catch(()=>{});
+}
+</script></body></html>
